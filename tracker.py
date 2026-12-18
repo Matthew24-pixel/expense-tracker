@@ -1,56 +1,100 @@
-
-# Project: Expense Tracker | Installment 3
+# Expense Tracker
 # Author: Matthew Jerard P. Garcia
-# Calculate expenses, tax, and budget.
 
-LINE = "=" * 40
-DASH = "-" * 40
 
-print(LINE)
-print("           EXPENSE TRACKER")
-print("      Know where your money goes.")
-print(LINE)
+def print_menu():
+    print()
+    print("MAIN MENU")
+    print("  [1] Add an expense")
+    print("  [2] View all expenses")
+    print("  [3] Show total spent")
+    print("  [4] Exit")
+    print()
 
-print()
-print("MAIN MENU")
-print("  [1] Add an expense          (coming soon)")
-print("  [2] View all expenses       (coming soon)")
-print("  [3] Show total spent        (coming soon)")
-print("  [4] Exit                    (coming soon)")
 
-name = input("\nWelcome, what should we call you? ")
-print(f"Welcome, {name}! Let's log two expenses.\n")
+def print_summary(name, subtotal, tax_percent, budget, expenses):
+    tax = subtotal * (tax_percent / 100)
+    total = subtotal + tax
+    left = budget - total
+    over_budget = total > budget
 
-subtotal = 0
+    print()
+    print("-" * 40)
+    print("SUMMARY")
+    for item, amount in expenses:
+        print(f"  - {item}:\t${amount:.2f}")
+    print(f"Subtotal:\t\t${subtotal:.2f}")
+    print(f"Tax ({tax_percent:.1f}%):\t${tax:.2f}")
+    print(f"Grand total:\t\t${total:.2f}")
 
-item1 = input("What's your first item? ")
-amount1 = float(input("What's the amount? "))
-subtotal += amount1
+    if over_budget:
+        print(f"Over budget by ${total - budget:.2f}!")
+    elif total > budget * 0.90:
+        print(f"Careful: only ${left:.2f} left.")
+    else:
+        print(f"Within budget. ${left:.2f} left.")
 
-item2 = input("What's your second item? ")
-amount2 = float(input("What's the amount? "))
-subtotal += amount2
+    print("-" * 40)
+    print(f"Made by: {name} | Installment 5")
 
-average = subtotal / 2
 
-tax_percent = int(input("Tax rate %? "))
-tax = subtotal * (tax_percent / 100)
-total = subtotal + tax
+def main():
+    print("=" * 40)
+    print("             EXPENSE TRACKER")
+    print("         Know where your money goes.")
+    print("=" * 40)
 
-budget = float(input("Your budget? "))
-over_budget = total > budget
-left = budget - total
+    name = input("What's your name? ").strip() or "Guest"
+    tax_percent = float(input("Tax rate %? "))
+    budget = float(input("Your budget? "))
 
-print()
-print(DASH)
-print("SUMMARY")
-print(f"  - {item1}:\t\t${amount1:.1f}")
-print(f"  - {item2}:\t\t${amount2:.1f}")
-print(f"Subtotal:\t\t${subtotal:.1f}")
-print(f"Average:\t\t${average:.2f}")
-print(f"Tax ({tax_percent}%):\t\t${tax:.1f}")
-print(f"Grand total:\t\t${total:.1f}")
-print(f"Over budget:\t\t{over_budget}")
-print(f"Left in budget:\t\t${left:.1f}")
-print(DASH)
-print(f"Made by: {name} | Installment 3")
+    print(f"Welcome, {name}!")
+
+    subtotal = 0.0
+    expenses = []
+    choice = ""
+
+    while choice != "4":
+        print_menu()
+        choice = input("Choose 1-4: ").strip()
+
+        if choice == "1":
+            description = input("What was the expense for? ").strip() or "Expense"
+            amount = float(input("Amount? "))
+
+            if amount > 200:
+                print("  Huge expense - are you sure?")
+            elif amount > 100:
+                print("  Big expense.")
+            elif amount > 50:
+                print("  Moderate expense.")
+            else:
+                print("  Small expense.")
+
+            subtotal += amount
+            expenses.append((description, amount))
+
+        elif choice == "2":
+            if not expenses:
+                print("No expenses recorded yet.")
+            else:
+                print()
+                print("EXPENSES")
+                for item, amount in expenses:
+                    print(f"  - {item}: ${amount:.2f}")
+
+        elif choice == "3":
+            print_summary(name, subtotal, tax_percent, budget, expenses)
+
+        elif choice == "4":
+            print(f"Goodbye, {name}!")
+            print("-" * 40)
+            print(f"Made by: {name} | Installment 5")
+            print("=" * 40)
+
+        else:
+            print("Please choose 1, 2, 3 or 4.")
+
+
+if __name__ == "__main__":
+    main()
